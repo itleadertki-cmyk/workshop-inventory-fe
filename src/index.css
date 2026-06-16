@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: color-mix(in srgb, var(--primary-color) 8%, white);
+  --color-primary-100: color-mix(in srgb, var(--primary-color) 14%, white);
+  --color-primary-600: var(--primary-color);
+  --color-primary-700: color-mix(in srgb, var(--primary-color) 86%, black);
+}
+
+:root {
+  --primary-color: #2563eb;
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; }
+body { margin: 0; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary-color) 75%, white); outline-offset: 2px; }
+
+.compact { --control-height: 2rem; --page-gap: .75rem; }
+.comfortable { --control-height: 2.5rem; --page-gap: 1rem; }
+
+.card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-primary-600; min-height: var(--control-height); }
+.btn-primary { @apply border-primary-700 bg-primary-600 text-white hover:bg-primary-700; }
+.btn-danger { @apply border-red-700 bg-red-600 text-white hover:bg-red-700; }
+.input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary-600 focus:ring-2 focus:ring-primary-100; height: var(--control-height); }
+.label { @apply text-xs font-semibold uppercase tracking-wide text-slate-600; }
+.badge { @apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium; }
